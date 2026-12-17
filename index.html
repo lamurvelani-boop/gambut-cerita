@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ketika Air Gambut Turun</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+body{margin:0;background:#eef2ec;color:#1d2b24;font:18px/1.6 'Source Sans 3',sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}h1{font-size:clamp(2.4rem,8vw,5rem)}
+header,section.isi{max-width:900px;margin:auto;padding:48px 20px}
+.cerita{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;max-width:1150px;margin:auto;padding:0 20px}
+.grafik{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.kotak{position:relative;height:60vh;background:#fff;padding:10px;border-top:8px solid var(--w,#2f7d5b);transition:border-color .4s}
+.langkah{grid-column:1;grid-row:1}.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.35}.step.aktif{opacity:1}
+.gulir{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #cdd6cc;padding:4px 8px;text-align:right}
+.hilang{background:#ffd9d4;font-weight:700}.kartu{border-left:10px solid;background:#fff;padding:8px 16px;margin:8px 0}
+button,select{font:inherit;padding:6px 12px}
+@media(max-width:700px){.cerita{display:block}.grafik{height:52vh;background:#eef2ec;z-index:2}.kotak{height:44vh}.step{min-height:75vh;justify-content:flex-end;padding-bottom:4vh}}
+</style></head><body>
+<header><h1>Ketika air gambut turun</h1><p>Gambut yang basah sulit terbakar. Saat air di dalam tanah turun, lapisan atasnya mengering dan api bisa menjalar di bawah permukaan. Ini cerita 192 hari pengamatan di Sabangau, Kalimantan Tengah. Gulir ke bawah.</p><p id="status"></p></header>
+<main class="cerita"><div class="grafik"><div class="kotak"><canvas id="g"></canvas></div><div id="ket"></div></div><div class="langkah" id="langkah"></div></main>
+<section class="isi"><h2>Seberapa akurat pengisian datanya?</h2><p>Sekitar 10% nilai yang diketahui disembunyikan, ditebak kembali, lalu dibandingkan dengan aslinya (diulang 100 kali). Makin kecil angkanya, makin baik.</p><div class="gulir"><table id="eval"></table></div>
+<h2>Empat tingkat risiko</h2><p>Kelas dasar dari muka air tanah (WT): Rendah bila WT ≥ −0,4 m; Sedang −0,6 sampai di bawah −0,4; Tinggi −0,85 sampai di bawah −0,6; Ekstrem di bawah −0,85. Naik satu kelas bila kelembapan tanah di bawah 40. Turun satu kelas bila jumlah hujan 7 hari ≥ 0,1 (satuan mengikuti berkas data). Selama WT di bawah −0,4 m, kelas tidak pernah Rendah.</p><div id="kelas"></div>
+<h2>Semua data</h2><p>Sel merah berarti data asli hilang; angkanya adalah hasil interpolasi linier.</p><p><select id="var" aria-label="Variabel"><option value="WT">Muka air tanah (m)</option><option value="SM">Kelembapan tanah</option><option value="Rf">Curah hujan</option><option value="T">Suhu (°C)</option></select> <button id="unduh">Unduh hasil (CSV)</button></p><div style="height:300px;position:relative"><canvas id="g2"></canvas></div><div class="gulir"><table id="data"></table></div>
+<h2>Metodologi dan keterbatasan</h2>
+<p><b>Sumber data.</b> Berkas CSV dari dosen berisi 192 pengamatan harian lahan gambut Sabangau: suhu, muka air tanah, kelembapan tanah, dan curah hujan. Berkas tidak memuat tanggal kalender, sehingga waktu ditulis sebagai nomor hari.</p>
+<p><b>Metode.</b> Data hilang diisi dengan interpolasi linier dan rata-rata bergerak terpusat (7 hari sebelum dan sesudah). Keduanya diuji dengan RMSE dan MAPE; nilai asli bernilai nol tidak masuk hitungan MAPE. Grafik dan tabel memakai interpolasi linier. Muka air tanah diproyeksikan 4 hari ke depan dengan regresi linier atas 14 titik terakhir, dipilih karena sederhana, mudah dijelaskan, dan mengikuti kecenderungan terbaru. Alur imputasi, peramalan, dan penilaian kerentanan mengacu pada peatfr.</p>
+<p><b>Asumsi dan keterbatasan.</b> Ambang risiko adalah aturan buatan sendiri dan belum divalidasi dengan kejadian kebakaran. Proyeksi tidak memperhitungkan cuaca yang akan datang. Data hanya mewakili satu lokasi. Nilai muka air yang lama bertahan di sekitar −1,04 m dan penurunan tajam kelembapan di akhir data perlu dicek, karena mungkin berasal dari batas atau gangguan sensor. <b>Aplikasi ini bukan alat peringatan resmi.</b></p>
+<p><b>Rujukan.</b> Mahdiyasa et al. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532. Taufik et al. (2022), Agricultural and Forest Meteorology. Syam’ani (2025), Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1, ULM Press. PP No. 57 Tahun 2016. github.com/mellygsln/peatfr. Pustaka: Chart.js 4.4.1.</p></section>
+<script src="hitung.js"></script><script src="app.js"></script></body></html>
